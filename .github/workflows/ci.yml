@@ -39,7 +39,7 @@ jobs:
           # go tool cover's total is rounded to one decimal (99.95 reads 100.0);
           # covblocks lists every block the profile never entered (exit 1 if
           # any, exit 2 on an empty or unreadable profile).
-          go run github.com/go-fleettools/fleettools/cmd/covblocks@v0.104.0 cover.out
+          "$(go -C "${{ github.workspace }}/tools/covblocks" tool -n github.com/go-fleettools/fleettools/cmd/covblocks)" cover.out
 
   # int is 32 bits here: v0.1.0 did not compile on 386 and arm.
   arch-386:
@@ -65,4 +65,4 @@ jobs:
       - uses: actions/setup-go@v7
         with:
           go-version: 1.27.3
-      - run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
+      - run: env "$(go -C "${{ github.workspace }}/tools/govulncheck" tool -n golang.org/x/vuln/cmd/govulncheck)" ./...
